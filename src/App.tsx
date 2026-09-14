@@ -117,6 +117,15 @@ const SIDE = [
         demo: "",
         repo: "https://github.com/soskjh5382/code-structure-mcp",
     },
+    {
+        no: "06",
+        title: "읽을 서랍",
+        summary: "URL을 담으면 AI가 요약·정리하고, 물어보면 답하는 링크 보관함",
+        body: "링크를 붙여넣으면 페이지 본문을 크롤링해 AI가 제목·요약·핵심 포인트·태그를 자동 생성해 저장한다. 저장된 링크들에 대해 챗봇으로 질문하면, 담아둔 내용만 근거로 답하고 없는 건 지어내지 않는다. 태그 필터·중복 방지를 넣었고, FastAPI·React·Neon Postgres·Gemini로 프론트부터 DB까지 직접 구성해 배포했다.",
+        stack: ["FastAPI", "React", "PostgreSQL", "Gemini"],
+        demo: "https://reading-vault-frontend.onrender.com",
+        repo: "https://github.com/soskjh5382/reading-vault",
+    },
 ];
 
 // ── 기술 스택 ──
