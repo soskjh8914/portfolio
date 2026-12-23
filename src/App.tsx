@@ -1,8 +1,10 @@
-import { useState } from 'react'
-import { work, side, career, education, training, skills, aiSkills, type Project } from './portfolioData'
+import { useEffect, useState } from 'react'
+import { work, career, education, training, skills, aiSkills, type Project } from './portfolioData'
+import { mytrip, aiLab, detailedProjects } from './projectDetails'
+import ProjectDetail, { DetailCard } from './components/ProjectDetail'
+import MyTripDetail from './components/MyTripDetail'
 import './App.css'
 
-const github = 'https://github.com/soskjh8914'
 const email = 'soskjh8914@naver.com'
 
 function Tags({ items }: { items: readonly string[] }) {
@@ -30,15 +32,27 @@ function Timeline({ rows }: { rows: string[][] }) {
 
 function App() {
   const [showAll, setShowAll] = useState(false)
+  const [hash, setHash] = useState(window.location.hash)
+  const selected = detailedProjects.find(project => hash === '#project/' + project.id)
+  useEffect(() => {
+    const update = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', update)
+    return () => window.removeEventListener('hashchange', update)
+  }, [])
+  useEffect(() => {
+    if (selected) { window.scrollTo({ top: 0, behavior: 'instant' }); return }
+    const id = hash.slice(1)
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+  }, [hash, selected])
   return <div className="site-shell">
-    <nav className="site-nav" aria-label="주요 메뉴"><a className="wordmark" href="#top">김진호<span>.</span></a><div className="nav-links"><a href="#work">실무 프로젝트</a><a href="#side">개인 프로젝트</a><a href="#profile">경력·학력</a><a href="#skills">기술</a><a href={github} target="_blank" rel="noreferrer">GitHub ↗</a></div></nav>
-    <main id="top">
+    <nav className="site-nav" aria-label="주요 메뉴"><a className="wordmark" href="#top">김진호</a><div className="nav-links"><a href="#work">실무 프로젝트</a><a href="#mytrip">MyTrip</a><a href="#ai-lab">AI LAB</a><a href="#profile">경력·학력</a><a href="#skills">기술</a></div></nav>
+    {selected ? (selected.group === 'mytrip' ? <MyTripDetail key={selected.id} project={selected}/> : <ProjectDetail key={selected.id} project={selected}/>) : <main id="top">
       <header className="hero">
         <h1>김진호<span>.</span></h1>
         <p className="hero-title">백엔드 웹 개발자 <span className="hero-divider">|</span> AI 활용 및 서비스 개발</p>
         <p className="hero-intro">공공기관과 기업의 업무시스템을 개발하며 업무 분석, 백엔드 구현, 데이터베이스 설계, 외부 API 연계 및 보안 점검을 경험했습니다.</p>
         <p className="hero-intro secondary">최근에는 기존 백엔드 개발 경험을 기반으로 AI를 활용한 요구사항 분석, 코드·SQL 검증 및 서비스 개발 역량을 확장하고 있습니다.</p>
-        <div className="hero-links"><a className="primary-link" href="#work">프로젝트 보기 <span aria-hidden="true">↓</span></a><a href={github} target="_blank" rel="noreferrer">GitHub ↗</a><a href={`mailto:${email}`}>이메일 ↗</a></div>
+        <div className="hero-links"><a className="primary-link" href="#work">프로젝트 보기 <span aria-hidden="true">↓</span></a><a href={`mailto:${email}`}>이메일 ↗</a></div>
       </header>
       <section id="work" className="section">
         <SectionHeading title="실무 프로젝트" note="공공·통신·커머스 업무시스템 개발" />
@@ -46,11 +60,16 @@ function App() {
         <button className="expand-button" type="button" aria-expanded={showAll} aria-controls="other-work" onClick={() => setShowAll(!showAll)}>{showAll ? '이전 프로젝트 접기' : `이전 프로젝트 ${work.length - 4}개 더 보기`} <span aria-hidden="true">{showAll ? '−' : '+'}</span></button>
         <div className="project-list" id="other-work" hidden={!showAll}>{work.slice(4).map(project => <ProjectCard key={project.title} project={project} showDetails />)}</div>
       </section>
-      <section id="side" className="section">
-        <SectionHeading title="AI 및 개인 프로젝트" note="AI 개발 도구를 활용한 서비스 구현과 기술 실습" />
-        <ProjectCard project={side[0]} featured />
-        <div className="side-grid">{side.slice(1).map(project => <ProjectCard key={project.title} project={project} />)}</div>
-      </section>
+      <div id="side">
+        <section id="mytrip" className="section">
+          <SectionHeading title="MyTrip" note="대표 개인 프로젝트" />
+          <DetailCard project={mytrip} featured />
+        </section>
+        <section id="ai-lab" className="section">
+          <SectionHeading title="AI LAB" note="AI 기술 연구 및 개발 프로젝트" />
+          <div className="side-grid">{aiLab.map(project => <DetailCard key={project.id} project={project}/>)}</div>
+        </section>
+      </div>
       <section id="workflow" className="section">
         <SectionHeading title="AI 활용 개발 방식" />
         <p className="section-intro">AI에 구현을 맡기는 것에 그치지 않고, 요구사항과 업무 규칙을 명확히 정의하고 생성된 결과를 검토·검증합니다.</p>
@@ -63,8 +82,8 @@ function App() {
         <h3 className="subheading spaced">추가 개발 경험</h3><div className="skill-grid">{aiSkills.map(([group, items]) => <div className="skill-group" key={group}><h4>{group}</h4><Tags items={items} /></div>)}</div>
         <h3 className="subheading spaced">주요 수료 교육</h3><Timeline rows={training} />
       </section>
-    </main>
-    <footer className="footer"><div><h2>연락처</h2><a href={`mailto:${email}`}>{email}</a><a href={github} target="_blank" rel="noreferrer">github.com/soskjh8914 ↗</a></div><p>© 2026 김진호</p></footer>
+    </main>}
+    <footer className="footer"><div><h2>연락처</h2><a href={`mailto:${email}`}>{email}</a></div><p>© 2026 김진호</p></footer>
   </div>
 }
 export default App

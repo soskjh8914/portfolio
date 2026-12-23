@@ -9,9 +9,6 @@ export type Project = {
   flow?: string[]
 }
 
-const oldGit = 'https://github.com/soskjh5382/'
-const newGit = 'https://github.com/soskjh8914/'
-
 export const work: Project[] = [
   {
     title: 'IoT·네트워크 통합 관제 솔루션 고도화', period: '2026.09 ~ 현재',
@@ -19,7 +16,7 @@ export const work: Project[] = [
     stack: ['Java 17', 'Spring Boot', 'React', 'TypeScript', 'Chart.js', 'REST API'],
     details: [
       '외부 솔루션 업체와 기술 협의, 연동 요구사항 및 API 명세 분석',
-      '실시간 트래픽, 장비 상태, 장애 경보, 통신 지연 등 시각화 위젯 7종 구현',
+      '실시간 트래픽, 장비 상태, 장애 경보, 통신 지연 및 Flow Map 시각화 위젯 7종 구현(POC)',
       'REST API 프록시, 캐싱 및 중복 호출 방지로 호출량 관리',
       '서버 측 API 키 관리 및 HTTPS 인증서 검증으로 연동 보안 강화',
       'AI를 활용한 요구사항·설계·API 명세 정합성 검토, 프로토타입 구현 및 코드 검증',
@@ -28,8 +25,8 @@ export const work: Project[] = [
     flow: ['React 위젯', 'Spring Boot 프록시', '외부 관제 API'],
   },
   {
-    title: '한국도로공사 기술심사시스템 고도화', period: '2025.07 ~ 2026.04',
-    summary: '공공 기술평가 업무 프로세스 개선 및 평가위원 섭외 자동화',
+    title: '한국도로공사 기술심사시스템 고도화', period: '참여 2025.08 ~ 2026.04',
+    summary: '공공 기술평가 업무 프로세스 개선 및 평가위원 섭외 자동화 (사업 2025.07 ~ 2026.04)',
     stack: ['Java', 'Spring MVC', 'eGovFrame', 'MyBatis', 'PostgreSQL', 'Redis', 'ClipReport', 'OWASP ZAP'],
     details: [
       '고객사 업무 분석 및 평가계획·평가위원 Pool·평가방 관리 기능 고도화',
@@ -114,45 +111,44 @@ export const side: Project[] = [
   {
     title: 'MyTrip', summary: 'AI 기반 여행 일정 생성 및 통합 여행 관리 앱',
     stack: ['Java 17', 'Spring Boot', 'MyBatis', 'PostgreSQL', 'Flyway', 'JWT', 'Flutter', 'Riverpod', 'Gemini API', 'Google Maps API'],
-    details: ['개인 프로젝트 기획, 요구사항 정의 및 AI 개발 에이전트 활용 구현', '여행 조건·선호도 기반 Gemini 일정 생성, 장소·지도·준비물 관리', 'DB-First 모델링, Flyway 스키마 버전 관리, REST API 및 JWT 인증', 'AI 생성 코드 검토, 인증 만료·사용자별 데이터 접근 제어 및 통합 테스트'],
+    details: ['개인 프로젝트 기획, 요구사항 정의 및 AI 개발 에이전트 활용 구현', '여행 조건·선호도 기반 Gemini 일정 생성, 장소·지도·준비물 관리', '경비·예산 관리, 여행 복제, 항공편·숙소 예약 관리, 텍스트·PDF·이미지 일정 공유', 'DB-First 모델링, Flyway 스키마 버전 관리, REST API 및 JWT 인증', 'AI 생성 코드 검토, 인증 만료·사용자별 데이터 접근 제어 및 격리 환경 통합 테스트', '개인 개발 프로젝트 · 소스 비공개 · 실제 스마트폰 최종 검증 및 상용 출시 전'],
     flow: ['Flutter 앱', 'Spring Boot REST API', 'PostgreSQL · Gemini · Maps'],
-    links: [{ label: 'Backend 소스', url: newGit + 'mytrip-api' }, { label: 'Flutter 소스', url: newGit + 'mytrip' }],
   },
   {
     title: 'Code Agent', summary: 'LLM 기반 코드베이스 분석 및 질의응답',
     stack: ['Python', 'FastAPI', 'React', 'Tool Calling', 'LLM'],
-    details: ['LLM 기반 프로젝트 소스코드 분석 및 개발자 질의응답 서비스 구현', 'Tool Calling 기반 파일 탐색·검색·조회 및 멀티스텝 작업 처리 구조 구성', '실제 소스코드를 근거로 답변 생성 및 대화 맥락 관리', 'Gemini·Claude·OpenAI 모델 전환이 가능한 멀티 LLM 연동 구조'],
-    links: [{ label: '소스 코드', url: oldGit + 'code-agent' }, { label: '라이브 데모', url: 'https://code-agent-frontend.onrender.com' }],
+    details: ['LLM 기반 프로젝트 소스코드 분석 및 개발자 질의응답 서비스 구현', 'Tool Calling 기반 파일 탐색·검색·조회 및 멀티스텝 작업 처리 구조 구성', '실제 소스코드를 근거로 답변 생성 및 대화 맥락 관리, MCP 심화 분석은 로컬 환경에서 지원', 'Gemini·Claude·OpenAI 모델 전환이 가능한 멀티 LLM 연동 구조'],
+    links: [{ label: 'GitHub', url: 'https://github.com/soskjh8914/code-agent' }, { label: '화면 데모', url: 'https://code-agent-frontend.onrender.com' }],
   },
   {
-    title: 'Code Structure MCP', summary: '소스코드 호출 관계 및 변경 영향 분석 MCP 서버',
+    title: 'Code Structure MCP', summary: 'Python 소스코드 호출 관계 및 변경 영향 분석 MCP 서버',
     stack: ['Python', 'MCP', 'Tree-sitter', 'AST'],
     details: ['MCP 기반 소스코드 분석 서버 구성 및 Claude Code 개발 환경 연동', 'Tree-sitter 기반 추상 구문 트리(AST) 분석을 통한 함수 호출 관계 추적', '소스 변경 영향 범위 분석 및 코드 구조 탐색 기능 구현', '분석 대상 경로 설정 및 허용 범위 외 파일 접근 제한'],
-    links: [{ label: '소스 코드', url: oldGit + 'code-structure-mcp' }],
+    links: [{ label: 'GitHub', url: 'https://github.com/soskjh8914/code-structure-mcp' }],
   },
   {
     title: 'PR Review Bot', summary: 'GitHub Pull Request 기반 AI 코드 리뷰 자동화',
     stack: ['TypeScript', 'LLM', 'GitHub Actions'],
     details: ['GitHub Pull Request의 변경 내역을 LLM으로 분석하는 리뷰 자동화 기능 구현', '예외 처리 관점의 리뷰 코멘트 자동 생성', 'GitHub Actions 기반 리뷰 실행 및 결과 등록 자동화', '평가 데이터셋 기반 리뷰 품질 검증, 응답 시간 및 API 사용 비용 측정'],
-    links: [{ label: '소스 코드', url: oldGit + 'pr-review-test' }],
+    links: [{ label: 'GitHub', url: 'https://github.com/soskjh8914/pr-review-test' }],
   },
   {
     title: 'Doc QA', summary: 'RAG 기반 PDF·텍스트 문서 질의응답',
     stack: ['React', 'Express', 'Gemini API', 'RAG', 'Embedding'],
     details: ['PDF 및 텍스트 문서 입력 기반 AI 질의응답 서비스 구현', '문서 전처리, 임베딩 및 벡터 검색을 활용한 RAG 파이프라인 구성', '검색된 문서 내용을 근거로 답변을 생성하는 검색 증강 생성 구조 적용', '문서 기반 응답 제약 및 대화 맥락 관리로 환각 현상 완화'],
-    links: [{ label: '소스 코드', url: oldGit + 'doc-qa' }, { label: '라이브 데모', url: 'https://doc-qa-k3hn.onrender.com' }],
+    links: [{ label: 'GitHub', url: 'https://github.com/soskjh8914/doc-qa' }, { label: '화면 데모', url: 'https://doc-qa-k3hn.onrender.com' }],
   },
   {
     title: 'Dev Toolbox', summary: '개발 업무를 지원하는 생성형 AI 도구 8종',
     stack: ['React', 'TypeScript', 'Express', 'Claude API', 'Gemini API'],
-    details: ['커밋 메시지, 오류 로그, 정규식, SQL 설명 등 개발 지원 도구 8종 구현', '개발 업무 유형별 프롬프트 설계 및 AI 응답 처리', 'Claude·Gemini 모델 전환 지원 및 멀티 LLM API 연동', '서버 측 API 인증 정보 관리 및 프롬프트 인젝션 방어 기능 적용'],
-    links: [{ label: '소스 코드', url: oldGit + 'dev-toolbox' }, { label: '라이브 데모', url: 'https://dev-toolbox-mckc.onrender.com' }],
+    details: ['커밋 메시지, 오류 로그, 정규식, SQL 설명 등 개발 지원 도구 8종 구현', '개발 업무 유형별 프롬프트 설계 및 AI 응답 처리', 'Claude·Gemini 모델 전환 지원 및 멀티 LLM API 연동', '서버 측 API 인증 정보 관리 및 공급자 호출 분리'],
+    links: [{ label: 'GitHub', url: 'https://github.com/soskjh8914/dev-toolbox' }],
   },
   {
     title: 'Reading Vault', summary: 'AI 기반 웹 콘텐츠 수집·자동 요약 및 지식 관리',
     stack: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'Gemini API', 'SSE'],
     details: ['URL 기반 웹 콘텐츠 수집 및 AI 자동 요약 기능 구현', 'LLM 기반 콘텐츠 제목·요약·핵심 정보·태그 자동 생성', 'PostgreSQL 기반 콘텐츠 저장, 중복 방지 및 태그별 검색·관리', '저장된 콘텐츠를 근거로 답변을 생성하는 AI 질의응답 기능 구현'],
-    links: [{ label: '소스 코드', url: oldGit + 'reading-vault' }, { label: '라이브 데모', url: 'https://reading-vault-frontend.onrender.com' }],
+    links: [{ label: 'GitHub', url: 'https://github.com/soskjh8914/reading-vault' }],
   },
 ]
 
@@ -176,8 +172,8 @@ export const training = [
 export const skills = [
   ['백엔드', ['Java', 'Spring', 'Spring Boot', 'eGovFrame', 'MyBatis', 'REST API']],
   ['데이터베이스', ['PostgreSQL', 'MySQL', 'Oracle', 'MSSQL', 'MariaDB', 'Redis']],
-  ['웹 개발', ['JSP', 'JavaScript', 'jQuery', 'HTML', 'WebSquare']],
-  ['협업 및 품질', ['Git', 'SVN', 'Jira', 'Confluence', 'SQL 검증', '보안 점검']],
+  ['웹 개발', ['JSP', 'JavaScript', 'jQuery', 'HTML', 'WebSquare', 'React', 'TypeScript']],
+  ['협업 및 품질', ['Git', 'SVN', 'Jira', 'Confluence', 'Sparrow', 'OWASP ZAP', 'SQL 검증', '보안 점검']],
 ] as const
 export const aiSkills = [
   ['AI 활용', ['LLM API', 'RAG', 'AI Agent', 'MCP', 'Prompt Engineering', 'Context Engineering']],
